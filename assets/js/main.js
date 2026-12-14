@@ -1,567 +1,562 @@
 /**
- * Main Dynamic Functions for Al-Sorory Platform
- * Clean, Unified & Bug-Free JS Code 
- * Author: Ahmed AL-Sorori Whatsapp-> +967 772 223 904
- * gmail_Author: e.ahmedal.sorori@gmail.com 
+ * Main Dynamic Functions for Ahmed Abdullah Al-Sorori Platform
+ * Clean, Unified & Bug-Free JS Code
+ * Portfolio: https://eahmedalsorori.vercel.app/
+ * LinkedIn: https://www.linkedin.com/in/eahmed-alsorori
+ * GitHub: https://github.com/eahmedalsorori
+ * Email: ahmedalsarori881@gmail.com
  */
 
 // ==========================================
-// 1. الثوابت وقوائم الثيمات والترجمات
+// 1. Themes & Translations Configuration
 // ==========================================
 const THEMES = [
-    'theme-light', 
-    'theme-light-modern', 
-    'theme-dark', 
-    'theme-dark-modern', 
+    'theme-light',
+    'theme-light-modern',
+    'theme-dark',
+    'theme-dark-modern',
     'theme-gold-luxury'
 ];
 
-let currentLang = localStorage.getItem('app_lang') || localStorage.getItem('preferred_language') || 'ar';
-let activeProjectId = null; // لتتبع المشروع المفتوح حالياً في النافذة المنبثقة
+const SITE_URL = 'https://eahmedalsorori.vercel.app/';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/eahmed-alsorori';
+const GITHUB_URL = 'https://github.com/eahmedalsorori';
+
+let currentLang = localStorage.getItem('app_lang') || localStorage.getItem('preferred_language') || 'en';
+let activeProjectId = null;
 
 const translations = {
-    ar: {
-        doc_title: "أعمالنا - السروري للحلول الرقمية والتسويق",
-        logo: "السروري",
-        name_logo: "السروري",
-        site_logo: "السروري",
-        startProj: "ابدأ مشروعك",
-        btn_start_project: "← ابدأ مشروعك",
-        btn_lang: "EN",
-        
-        // القائمة الرئيسية (Navigation)
-        home: "الرئيسية",
-        services: "خدماتنا",
-        works: "أعمالنا",
-        package: "الباقات",
-        about: "من نحن",
-        contact: "تواصل معنا",
-        nav_home: "الرئيسية",
-        m_nav_home: "الرئيسية",
-        nav_services: "خدماتنا",
-        m_nav_services: "خدماتنا",
-        nav_works: "أعمالنا",
-        m_nav_works: "أعمالنا",
-        nav_packages: "الباقات",
-        m_nav_packages: "الباقات",
-        nav_about: "من نحن",
-        m_nav_about: "من نحن",
-        nav_contact: "تواصل معنا",
-        m_nav_contact: "تواصل معنا",
-
-        // القسم الرئيسي (Hero Header)
-        badge: "وكالة رقمية متكاملة",
-        titleGold: "حلول رقمية",
-        titleMain: "لتنمية أعمالك",
-        desc: "نساعد الشركات والعلامات التجارية على بناء حضور رقمي قوي من خلال التسويق الإلكتروني، تطوير المواقع، وبناء الأنظمة البرمجية.",
-        btnStartNow: "ابدأ مشروعك الآن",
-        growth: "النمو",
-        s1: "مشروع منجز",
-        s2: "عميل سعيد",
-        s3: "حملة إعلانية",
-
-        // الثيمات المتاحة
-        /*
-          theme_name_themes: "Themes 🎨 ", //0
-        theme_name_light: "Light 🔵", //1
-        theme_name_light_modern: "Light Modern 🔵",  //2
-        theme_name_dark:"Dark ⚫", //3
-        theme_name_dark_modern:"Dark Modern  🟣", //4
-        theme_name_gold_luxury:"Gold Luxury  🟡", //5
-      
-        */
-        theme_king_name_themes: "المظهر", //0
-        theme_name_themes: "المظهر ", //1
-        theme_name_light: " ⚪ فاتح ",//2
-        theme_name_light_modern: "🔵 فاتح عصري",//3
-        theme_name_dark: " ⚫ داكن ",//4
-        theme_name_dark_modern:  " 🟣 داكن عصري",//5
-        theme_name_gold_luxury: "  🟡 ذهبي فاخر",//6
-            // الثيمات الخاصة في الجوال 
-        phone_theme_king_name_themes: "  🎨", //0
-        phone_theme_name_themes: "  🎨", //1
-        phone_theme_name_light: "فاتح ⚪ ",//2
-        phone_theme_name_light_modern: "🔵فاتح عصري  ", //3
-        phone_theme_name_dark: " ⚫ داكن ", //4
-        phone_theme_name_dark_modern: "🟣 داكن عصري", //5
-        phone_theme_name_gold_luxury: "🟡 ذهبي فاخر", //6
-        // قسم العناوين والفلترة لصفحة الأعمال
-        works_badge: "معرض الأعمال والحلول",
-        works_title: "حلول رقمية نبتكرها لتقود مشروعك نحو النمو",
-        works_desc: "نستعرض معكم نماذج من خدماتنا الاحترافية في تطوير التواجد الرقمي، تحسين محركات البحث SEO، إدارة منصات التواصل، وإطلاق الحملات الإعلانية الممولة.",
-        filter_all: "الكل",
-        filter_marketing: "إدارة الحسابات",
-        filter_ads: "الحملات الإعلانية",
-        filter_web: "تطوير المواقع والتطبيقات",
-        filter_seo: "تحسين محركات البحث SEO",
-
-        // بطاقات المشاريع والبادجات
-        badge_social_mgmt: "إدارة الحسابات",
-        badge_web_dev: "تطوير المواقع",
-        badge_paid_ads: "إعلانات ممولة",
-        badge_ecom: "متاجر إلكترونية",
-        badge_seo: "تحسين SEO",
-        order_now: "اطلب الآن ←",
-        
-        works_hero_badge: "معرض الأعمال والخدمات",
-        works_hero_title: "نظرة شاملة على حلولنا الرقمية وإبداعاتنا",
-        works_hero_subtitle: "نستعرض لكم باقة متكاملة من الخدمات والتطبيقات التسويقية والبرمجية المصممة لرفع كفاءة أعمالكم وتحقيق نمو مستدام.",
-        works_hero_img_tag: "حلول متكاملة تضمن لك التفوق الرقمي",
-        works_feat_1: "تصاميم حديثة ومبتكرة",
-        works_feat_2: "أداء عالي وسرعة فائقة",
-
-        // نصوص كروت المشاريع
-        p1_title: "إدارة وتنمية منصات التواصل الاجتماعي",
-        p1_item1: "إدارة شاملة لصفحات فيسبوك، انستغرام، وواتساب الأعمال وتفاعل مستمر.",
-        p1_item2: "صياغة محتوى إبداعي يبرز المزايا التقنية والتجارية لمنتجاتك وخدماتك.",
-        p1_item3: "تنسيق ردود خدمة العملاء وجلب عملاء جدد باستراتيجيات تحويل مدروسة.",
-        p1_tag: "إدارة التواصل الاجتماعي",
-
-        p2_title: "تصميم وتطوير المواقع والأنظمة التعريفية",
-        p2_desc: "نقدم حلول تطوير مواقع وبوابات رقمية بأعلى معايير السرعة والأمان، مخصصة للشركات والمؤسسات لتقديم الخدمات والمنتجات للعملاء بأفضل تجربة مستخدم (UI/UX).",
-        p2_tag: "تطبيقات الويب",
-
-        p3_title: "إطلاق وتمويل الحملات الإعلانية المستهدفة",
-        p3_desc: "نصمم وننشئ إعلانات موجهة لأصحاب المشاريع والمنتجات، نضمن لك استهدافاً دقيقاً للجمهور المهتم لتحقيق أكبر عائد على الاستثمار (ROAS) بأقل تكلفة للوصول.",
-        p3_tag: "حملات إعلانية ممولة",
-
-        p4_title: "إدارة الهوية والهياكل التسويقية للمشاريع",
-        p4_desc: "تحليل الأداء اليومي ومتابعة التفاعلات مع تقديم خطة محتوى متكاملة تحقق أهداف المشروع وتزيد من المبيعات والولاء لدى الزبائن.",
-        p4_tag: "استراتيجية نمو",
-
-        p5_title: "برمجة وتطوير المتاجر والتطبيقات التجارية",
-        p5_desc: "بناء منصات وتطبيقات تجارة إلكترونية متكاملة وسريعة الاستجابة، تدعم ربط بوابات الدفع، المحافظ الإلكترونية، ووسائل الشحن المختلفة.",
-        p5_tag: "تطوير المتاجر",
-
-        p6_title: "صناعة المحتوى وتنمية التفاعل الرقمي",
-        p6_desc: "بناء استراتيجيات محتوى مبتكرة وتصميم منشورات تفاعلية تضاعف وصول حساباتك وتبني مجتمعاً متفاعلاً من العملاء.",
-        p6_modal_desc: "نساعدك في تحويل صفحاتك على منصات التواصل الاجتماعي إلى قناة مبيعات وتسويق فعالة من خلال صناعة محتوى إبداعي يبرز هوية مشروعك، مع تحسين أدوات التواصل وتفاعل المتابعين بشكل مستمر.",
-        p6_ft1: "صياغة وإعداد جدول محتوى شهري متكامل ومصمم خصيصاً لهويتك.",
-        p6_ft2: "تصميم جرافيك وفيديوهات قصيرة (Reels) تزيد من الانتشار والوصول.",
-        p6_ft3: "إدارة وتحليل التفاعل وإعادة استهداف الزوار لتحويلهم لعملاء دائمين.",
-        p6_ft4: "تقديم تقارير تحليليّة دورية تقيس معدل النمو وتفاعل الجمهور.",
-        p6_tag: "مبيعات مباشرة",
-
-        p7_title: "تهيئة وتحسين نتائج محركات البحث (SEO)",
-        p7_desc: "نضمن لموقعك أو متجرك التصدر في نتائج جوجل الأولى مجاناً عبر تحسين الكلمات المفتاحية، بناء الباك لينك، ورفع سرعة الأداء التقني للموقع.",
-        p7_tag: "تحسين محركات البحث",
-
-        // تفاصيل النافذة المنبثقة
-        modal_features_title: "ماذا تشمل هذه الخدمة؟",
-        modal_order_now: "اطلب هذه الخدمة الآن",
-        modal_close: "إغلاق",
-        p1_modal_desc: "نقدم لك حلولاً متكاملة لإدارة حيوية لحسابات التواصل الاجتماعي. نقوم بدراسة جمهورك المستهدف وتحليل المنافسين لوضع استراتيجية تنشيطية تبني هويتك وتجذب المزيد من العملاء المهتمين.",
-        p2_modal_desc: "نوفر تصميم وتطوير مواقع إلكترونية متجاوبة بالكامل تتناسب مع تطلعات نشاطك التجاري، مع الالتزام بأحدث تقنيات الويب العالمية وسرعة التصفح العالية.",
-        p3_modal_desc: "نصمم ونطلق حملات إعلانية مدفوعة عبر منصات Google, Facebook, Instagram وغيرها للوصول المباشر إلى العميل المستهدف مع تحسين الاستهلاك وتوفير العائد.",
-        p5_modal_desc: "نساعدك في تحويل متجرك إلى بوابة بيع رقمية متاحة 24/7 مع توفير أفضل تجربة تسوق تفاعلية لعملائك وإعادة استهدافهم لتكرار عمليات الشراء.",
-        p7_modal_desc: "استراتيجيات متكاملة لتحسين ظهور موقعك في الصفحة الأولى لنتائج Google، مما يضمن تدفق الزوار مجاناً بشكل مستمر ودائم.",
-
-        // الفوتر
-        footer_desc: "وكالة رقمية متخصصة في تمكين المشاريع عبر خدمات تطوير البرمجيات، إدارة منصات التواصل، تحسين محركات البحث SEO، وإطلاق الحملات الإعلانية الموجهة.",
-        footer_title_links: "روابط سريعة",
-        footer_title_services: "خدماتنا الرئيسية",
-        f_service_1: "إدارة حسابات التواصل الاجتماعي",
-        f_service_2: "الحملات الإعلانية الممولة",
-        f_service_3: "تطوير مواقع وتطبيقات الويب",
-        f_service_4: "تحسين محركات البحث SEO",
-        footer_title_newsletter: "النشرة البريدية",
-        footer_newsletter_text: "اشترك معنا لتصلك أحدث الاستراتيجيات والحلول الرقمية.",
-        footer_btn_subscribe: "اشترك الآن",
-        footer_copyright: "© 2026 السروري للتسويق الرقمي والحلول البرمجية. جميع الحقوق محفوظة.",
-
-        // باقات الأسعار
-        pricing_badge: "خطط وأسعار مرنة",
-        pricing_title: "اختر باقتك المناسبة وابدأ رحلة النجاح!",
-        pricing_subtitle: "وضعنا بين يديك خيارات متنوعة ومدروسة بعناية لتناسب حجم مشروعك وميزانيتك، بدءاً من باقات التوفير الذكي وصولاً إلى باقات السيطرة والانتشار الواسع.",
-        monthly_plans_heading: "أولاً: باقات إدارة الحسابات الشهرية",
-        monthly_plans_subheading: "(تشمل: إعداد الخطط، كتابة المحتوى، التصاميم، التمويل الإعلاني، وإدارة الردود)",
-        
-        plan_startup_tag: "الشركات الناشئة",
-        plan_startup_title: "باقة الانطلاقة",
-        plan_startup_desc: "مخصصة للشركات الناشئة والأنشطة التجارية التي ترغب ببناء حضورها الأولي.",
-        feat_1: "خطة تسويقية واستراتيجية مخصصة",
-        feat_2: "كتابة محتوى جذاب ومتوافق مع الجمهور",
-        feat_3: "8 منشورات إعلانية احترافية",
-        feat_4: "تمويل إعلاني يستهدف 120,000 شخص",
-        feat_5: "متابعة التفاعل وإدارة الردود",
-        feat_6: "تقرير شهري لتقييم الأداء والنمو",
-        
-        most_popular: "الأكثر إقبالاً 🔥",
-        plan_growth_tag: "رواد الأعمال",
-        plan_growth_title: "باقة التوسع",
-        plan_growth_desc: "مخصصة لرواد الأعمال وأصحاب المشاريع لتعزيز التفاعل والمبيعات.",
-        feat_growth_1: "خطة تسويقية احترافية متكاملة",
-        feat_growth_2: "صناعة محتوى إبداعي متنوع",
-        feat_growth_3: "12 منشوراً إعلانياً جذاباً",
-        feat_growth_4: "تمويل إعلاني يصل إلى 200,000 شخص",
-        feat_growth_5: "إدارة فعالة للردود والرسائل",
-        feat_growth_6: "إدارة مسابقات وتفعيل التفاعل",
-        feat_growth_7: "تقرير شهري شامل ومفصل",
-
-        plan_leadership_tag: "المؤسسات والعلامات",
-        plan_leadership_title: "باقة الريادة",
-        plan_leadership_desc: "مخصصة للمؤسسات والعلامات التجارية التي تستهدف أقصى تأثير رقمي.",
-        feat_lead_1: "خطة تسويقية متقدمة ونشطة",
-        feat_lead_2: "محتوى إبداعي ومستهدف بدقة",
-        feat_lead_3: "16 منشوراً إعلانياً فاخراً",
-        feat_lead_4: "تمويل إعلاني يغطي 260,000 شخص",
-        feat_lead_5: "إدارة احترافية متكاملة للحسابات",
-        feat_lead_6: "تنظيم مسابقات وعروض ترويجية",
-        feat_lead_7: "تقرير تحليلي دقيق ومباشر",
-
-        per_month: "/ شهرياً",
-        subscribe_btn: "اشترك الآن",
-
-        ads_plans_heading: "ثانياً: باقات الإعلانات الممولة (فيسبوك وإنستغرام)",
-        ads_plans_subheading: "وصول حقيقي وموجه لجمهورك المستهدف بأقل التكاليف",
-        silver_table_title: "الباقات الفضية (القياسية)",
-        silver_table_sub: "خيار ممتاز للانطلاق والتجربة المستمرة",
-        gold_table_title: "الباقات الذهبية (المكثفة)",
-        gold_table_sub: "للالتفاف الواسع وإحكام السيطرة والتفوق السوقي",
-        
-        th_duration: "المدة",
-        th_price: "السعر (ريال يمني)",
-        th_reach: "الوصول التقريبي",
-
-        d_3days: "3 أيام",
-        d_5days: "5 أيام",
-        d_7days: "7 أيام",
-        d_10days: "10 أيام",
-        d_15days: "15 يوماً",
-        d_20days: "20 يوماً",
-        d_30days: "30 يوماً",
-
-        custom_package_note: "💡 ملاحظة: تتوفر لدينا أيضاً باقات مخصصة يتم تصميمها خصيصاً لتناسب أهدافك وميزانيتك بدقة.",
-        cta_title: "تواصل معنا الآن وابدأ خطوتك الأولى",
-        cta_subtitle: "فريقنا المخصص جاهز للرد على استفساراتك وتصميم الباقة الأمثل لنمو نشاطك التجاري.",
-
-        // صفحة من نحن
-        "about.hero.badge": "من نحن",
-        "about.hero.title": "نحن نبتكر الحلول الرقمية لتنمية أعمالك",
-        "about.hero.description": "وكالة تسويق رقمي متكاملة تجمع بين الإبداع والشغف والبيانات لمساعدة العلامات التجارية على النمو والتألق في العالم الرقمي.",
-        "about.story.title": "قصتنا وشغفنا بالتطوير",
-        "about.story.p1": "تأسست وكالة \"السروري\" برؤية واضحة: إحداث ثورة في كيفية تواصل الشركات مع عملائها عبر الإنترنت. نحن لا نقدم مجرد خدمات تسويقية، بل نبني شراكات استراتيجية طويلة الأمد تساعد على تحقيق نتائج ملموسة.",
-        "about.story.p2": "يمتلك فريقنا خبرات واسعة في إدارة الحملات الإعلانية، بناء الهويات البصرية، تطوير المواقع، وصناعة المحتوى الإبداعي لضمان وصول علاماتكم التجارية لأقصى طاقاتها.",
-        "about.stats.projects": "مشروع ناجح",
-        "about.stats.clients": "عميل سعيد",
-        "about.stats.years": "سنوات خبرة",
-        "about.box.title": "لماذا يختارنا العملاء؟",
-        "about.box.point1": "استراتيجيات مبنية على البيانات والتحليل الدقيق.",
-        "about.box.point2": "تصاميم وحلول برمجية متجاوبة ومطابقة لأحدث المعايير.",
-        "about.box.point3": "دعم فني ومتابعة مستمرة لضمان تحقيق الأهداف.",
-        "about.values.mainTitle": "رؤيتنا وقيمنا",
-        "about.values.mainSub": "المبادئ التي توجه كل خطوة نقوم بها",
-        "about.values.visionTitle": "رؤيتنا",
-        "about.values.visionDesc": "أن نكون الوكالة الرائدة في تقديم الحلول التسويقية والتكنولوجية المبتكرة في المنطقة، والرفيق الأول للشركات الناشئة والكبيرة.",
-        "about.values.missionTitle": "رسالتنا",
-        "about.values.missionDesc": "تمكين عملائنا من تحقيق أعلى معدلات النمو من خلال حملات إبداعية وحلول رقمية مدروسة بعناية وبأعلى معايير الجودة.",
-        "about.values.valuesTitle": "قيمنا",
-        "about.values.valuesDesc": "الشفافية التامة مع العملاء، الابتكار المستمر، والالتزام الصارم بمواعيد التسليم والجودة العالية.",
-
-        // صفحة تواصل معنا
-        "contact.hero.badge": "تواصل معنا",
-        "contact.hero.title": "نحن هنا لمساعدتك وبدء مشروعك",
-        "contact.hero.description": "هل لديك استفسار، فكرة مشروع، أو ترغب في استشارة تسويقية؟ تواصل معنا اليوم وسيرد عليك فريقنا المتخصص في أسرع وقت.",
-        "contact.info.title": "معلومات التواصل",
-        "contact.info.sub": "يمكنك التواصل معنا عبر القنوات التالية أو زيارة مكتبنا",
-        "contact.info.phone": "أرقام التواصل والواتساب",
-        "contact.info.email": "البريد الإلكتروني",
-        "contact.info.address": "العنوان",
-        "contact.info.address_value": "الجمهورية اليمنية - صنعاء_أمانة العاصمة ",
-        "contact.info.hours": "ساعات العمل",
-        "contact.info.hours_value": "السبت - الخميس: 9:00 صباحاً - 1:00 ظهراً",
-        "contact.info.hours_value1": "مع العلم ان العمل اون لاين من الساعه على مدار اليوم",
-        "contact.form.title": "أرسل لنا رسالة",
-        "contact.form.name": "الاسم الكامل",
-        "contact.form.name_ph": "أدخل اسمك الكريم",
-        "contact.form.email": "البريد الإلكتروني",
-        "contact.form.email_ph": "e.ahmedal.sorori@gmail.com",
-        "contact.form.phone": "رقم الهاتف / الواتساب",
-        "contact.form.phone_ph": "+967-772-223-904",
-        "contact.form.service": "الخدمة المطلوبة",
-        "contact.form.service_select": "اختر الخدمة...",
-        "contact.form.service_web": "تطوير المواقع والأنظمة",
-        "contact.form.service_marketing": "التسويق الرقمي وإدارة الحسابات",
-        "contact.form.service_ads": "الإعلانات الممولة",
-        "contact.form.service_design": "تصميم الهويات والـ UI/UX",
-        "contact.form.service_other": "استشارة / خدمات أخرى",
-        "contact.form.message": "تفاصيل الرسالة",
-        "contact.form.message_ph": "اكتب تفاصيل مشروعك أو استفسارك هنا...",
-        "contact.form.submit": "إرسال الرسالة"
-    },
     en: {
-        doc_title: "Our Works - Al-Sorory Digital Solutions & Marketing",
-        logo: "Al-Sorory",
-        name_logo: "Al-Sorory",
-        site_logo: "Al-Sorory",
-        startProj: "Start Project",
-        btn_start_project: "Start Your Project",
+        doc_title: "Ahmed Abdullah Al-Sorori | Full-Stack Web Developer & Software Engineer",
+        logo: "Ahmed Al-Sorori",
+        name_logo: "Ahmed Al-Sorori",
+        site_logo: "Ahmed Al-Sorori",
+        startProj: "Get In Touch",
+        btn_start_project: "Get In Touch →",
         btn_lang: "AR",
-        
+
         // Navigation
         home: "Home",
         services: "Services",
-        works: "Our Work",
-        package: "Packages",
-        about: "About Us",
-        contact: "Contact Us",
+        works: "Portfolio",
+        package: "Skills",
+        about: "About Me",
+        contact: "Contact",
         nav_home: "Home",
         m_nav_home: "Home",
         nav_services: "Services",
         m_nav_services: "Services",
-        nav_works: "Our Works",
-        m_nav_works: " Works",   
-        nav_packages: "Packages",
-        m_nav_packages: "Packages",
-        nav_about: "About Us",
-        nav_contact: "Contact Us",
-        m_nav_about: "About ",
-        m_nav_contact: "Contact ",
+        nav_works: "Portfolio",
+        m_nav_works: "Portfolio",
+        nav_packages: "Skills",
+        m_nav_packages: "Skills",
+        nav_about: "About Me",
+        nav_contact: "Contact",
+        m_nav_about: "About Me",
+        m_nav_contact: "Contact",
 
         // Hero Header
-        badge: "Integrated Digital Agency",
-        titleGold: "Digital Solutions",
-        titleMain: "To Grow Your Business",
-        desc: "We help companies and brands build a strong digital presence through e-marketing, web development, and software systems engineering.",
-        btnStartNow: "Start Your Project Now",
-        growth: "Growth",
-        s1: "Done Projects",
-        s2: "Happy Clients",
-        s3: "Ad Campaigns",
+        badge: "Open to Remote & Relocation (Netherlands, Germany, EU)",
+        titleGold: "Full-Stack Web Developer",
+        titleMain: "& Software Engineer",
+        desc: "B.Sc. in Computer Science with 3+ years of experience building scalable web applications, RESTful APIs, and relational MySQL databases using PHP (OOP), Laravel, Livewire, JavaScript, and Tailwind CSS. Seeking remote roles or relocation to Europe.",
+        btnStartNow: "Get In Touch Now",
+        growth: "Impact",
+        s1: "Years Experience (3+)",
+        s2: "Production Systems",
+        s3: "Remote & EU Ready",
 
         // Themes
-        
-        theme_king_name_themes: " Themes  ", //0
-        theme_name_themes: " Themes  ", //1
-        theme_name_light: "Light 🔵", //2
-        theme_name_light_modern: "Light Modern 🔵",  //3
-        theme_name_dark:"Dark ⚫", //4
-        theme_name_dark_modern:"Dark Modern  🟣", //5
-        theme_name_gold_luxury:"Gold Luxury  🟡", //6
-            //  Phone-To-Themes  
-        phone_theme_king_name_themes: "Themes ", //0
-        phone_theme_name_themes: "Themes ", //1
-        phone_theme_name_light: "Light ⚪", //2
-        phone_theme_name_light_modern: "Light Modern 🔵",    //3
-        phone_theme_name_dark:"Dark ⚫",     //4
-        phone_theme_name_dark_modern:"Dark Modern 🟣",  //5
-        phone_theme_name_gold_luxury:"Gold Luxury 🟡",  //6 
-        /**theme_menu_title: "المظهر", //0
-        theme_light_label: "فاتح",//1
-        theme_light_modern_btn: "🔵 فاتح عصري",//2
-        theme_dark_name: " ⚫ داكن ",//3
-        theme_name_dark_modern:  " 🟣 داكن عصري",//4
-        theme_gold_luxury_label: "  🟡 ذهبي فاخر",//5*/
-        // Titles & Filters
-        works_badge: "Portfolio & Solutions",
-        works_title: "Digital Solutions Built to Grow Your Business",
-        works_desc: "Explore our professional portfolio in web development, Search Engine Optimization (SEO), social media management, and high-ROI targeted paid ad campaigns.",
+        theme_king_name_themes: "Theme",
+        theme_name_themes: "Theme",
+        theme_light: "Light ⚪",
+        theme_light_modern: "Light Modern 🔵",
+        theme_dark: "Dark ⚫",
+        theme_dark_modern: "Dark Modern 🟣",
+        theme_gold_luxury: "Gold Luxury 🟡",
+        phone_theme_king_name_themes: "🎨",
+        phone_theme_name_themes: "🎨",
+        phone_theme_name_light: "Light ⚪",
+        phone_theme_name_light_modern: "Light Modern 🔵",
+        phone_theme_name_dark: "Dark ⚫",
+        phone_theme_name_dark_modern: "Dark Modern 🟣",
+        phone_theme_name_gold_luxury: "Gold Luxury 🟡",
+
+        // Portfolio & Filters
+        works_badge: "Software Engineering Portfolio",
+        works_title: "Featured Web Platforms & Relational Systems",
+        works_desc: "Selected full-stack web applications, multi-vendor marketplaces, healthcare platforms, custom CMS dashboards, and technical SEO implementations.",
         filter_all: "All",
-        filter_marketing: "Account Management",
-        filter_ads: "Paid Ads",
-        filter_web: "Web Development",
-        filter_seo: "SEO Services",
+        filter_marketing: "RBAC & Access",
+        filter_ads: "Healthcare & Booking",
+        filter_web: "Web Platforms & CMS",
+        filter_seo: "Technical SEO",
 
-        // Badges & Order Button
-        badge_social_mgmt: "Social Management",
-        badge_web_dev: "Web Development",
-        badge_paid_ads: "Paid Ads",
+        // Badges & Buttons
+        badge_social_mgmt: "Marketplace & RBAC",
+        badge_web_dev: "Full-Stack Web",
+        badge_paid_ads: "Healthcare System",
         badge_ecom: "E-Commerce",
-        badge_seo: "SEO Optimization",
-        order_now: "Order Now →",
+        badge_seo: "Technical SEO",
+        order_now: "View Details →",
 
-        works_hero_badge: "Portfolio & Services Overview",
-        works_hero_title: "A Comprehensive Look at Our Digital Solutions",
-        works_hero_subtitle: "Exploring an integrated suite of marketing and software services engineered to accelerate business growth.",
-        works_hero_img_tag: "All-in-one digital excellence",
-        works_feat_1: "Modern & Creative Designs",
-        works_feat_2: "High Performance & Fast Speed",
+        works_hero_badge: "Portfolio & Architecture Overview",
+        works_hero_title: "Production-Ready Systems & Full-Stack Solutions",
+        works_hero_subtitle: "Built with clean code, normalized relational databases, role-based access control, and responsive interfaces.",
+        works_hero_img_tag: "Scalable full-stack engineering",
+        works_feat_1: "Clean & Maintainable Code",
+        works_feat_2: "Optimized MySQL & Fast UI",
 
         // Projects Content
-        p1_title: "Social Media Platforms Management & Growth",
-        p1_item1: "Full management for Facebook, Instagram, and WhatsApp Business with active engagement.",
-        p1_item2: "Creative content creation showcasing technical & commercial features of your business.",
-        p1_item3: "Handling customer queries and converting audience into active buyers.",
-        p1_tag: "Social Media Management",
+        p1_title: "Multi-Vendor E-Commerce Marketplace",
+        p1_item1: "Granular Role-Based Access Control (RBAC) for Administrators, Vendors, and Customers.",
+        p1_item2: "Independent store management, product catalogs, and checkout workflows.",
+        p1_item3: "Built with Laravel, Livewire, Tailwind CSS, and normalized MySQL schemas.",
+        p1_tag: "Marketplace & RBAC",
 
-        p2_title: "Website Design & Corporate Portal Development",
-        p2_desc: "High-performance, secure web applications built to showcase your business and services with optimal UI/UX.",
-        p2_tag: "Web Applications",
+        p2_title: "Dynamic Corporate Platform & Custom CMS Dashboard",
+        p2_desc: "Custom administrative control panel featuring automated static HTML generation, dynamic SEO metadata management, XML sitemap synchronization, and automated database backups.",
+        p2_tag: "Custom CMS & SEO",
 
-        p3_title: "Targeted Paid Advertising Campaigns",
-        p3_desc: "Tailored ad strategies for business owners to ensure high ROAS and precise audience targeting at optimized costs.",
-        p3_tag: "Paid Ads Campaign",
+        p3_title: "Yemen Digital Blood Bank Platform",
+        p3_desc: "Centralized healthcare web platform backed by a relational MySQL database connecting blood donors, hospitals, and urgent medical requests in real time.",
+        p3_tag: "Healthcare Platform",
 
-        p4_title: "Brand Strategy & Social Growth Management",
-        p4_desc: "Continuous performance auditing and content strategies designed to increase customer retention and sales.",
-        p4_tag: "Growth Strategy",
+        p4_title: "Dental Clinic Appointment & Booking Portal",
+        p4_desc: "Responsive patient scheduling and clinic service portal with streamlined booking workflows and automated notification triggers to improve accessibility.",
+        p4_tag: "Booking Portal",
 
-        p5_title: "E-Commerce & Store Development",
-        p5_desc: "Fast and responsive e-commerce stores integrated with payment gateways, electronic wallets, and shipping solutions.",
-        p5_tag: "E-Commerce Dev",
+        p5_title: "E-Commerce & Storefront Systems",
+        p5_desc: "Fast, responsive storefronts and product showcases designed for clean navigation, structured catalogs, and reliable order handling.",
+        p5_tag: "E-Commerce",
 
-        p6_title: "Content Creation & Social Engagement Growth",
-        p6_desc: "Building innovative content strategies and engaging posts to multiply your organic reach and build a loyal audience.",
-        p6_modal_desc: "We turn your social media profiles into active sales channels through creative content creation, visual branding, and constant engagement optimization.",
-        p6_ft1: "Drafting a customized monthly content calendar tailored to your brand.",
-        p6_ft2: "Graphic design & short video reels designed for maximum organic reach.",
-        p6_ft3: "Managing interaction and retargeting leads to boost overall conversions.",
-        p6_ft4: "Regular analytical reports tracking growth rate and audience engagement.",
+        p6_title: "Full-Stack Engineering & Remote Delivery",
+        p6_desc: "Delivering end-to-end web solutions from Figma wireframes to production deployment using Git, GitHub, Composer, NPM, Vite, and Postman.",
+        p6_modal_desc: "Collaborating across international time zones to deliver documented, maintainable full-stack applications with strong SQL query optimization and responsive UI.",
+        p6_ft1: "Wireframing in Figma and responsive implementation in Tailwind CSS & Bootstrap 5.",
+        p6_ft2: "Backend architecture in PHP (OOP), Laravel, Livewire, and RESTful APIs.",
+        p6_ft3: "MySQL & SQLite schema design, indexing, and automated backup routines.",
+        p6_ft4: "Version control with Git/GitHub and deployment workflows.",
         view_details: "View Details",
 
-        p7_title: "Search Engine Optimization (SEO)",
-        p7_desc: "We ensure your website ranks at the top of Google organic search results through keyword optimization, backlink building, and technical speed enhancement.",
-        p7_tag: "Search Engine Optimization",
+        p7_title: "Technical SEO & Performance Optimization",
+        p7_desc: "Improving search visibility and load performance through structured schema markup, Open Graph metadata, XML sitemaps, static caching, and asset optimization.",
+        p7_tag: "Technical SEO",
 
-        modal_features_title: "What does this service include?",
-        modal_order_now: "Order This Service Now",
+        // Modal
+        modal_features_title: "Key Engineering Highlights",
+        modal_order_now: "Contact Regarding This Work",
         modal_close: "Close",
-        p1_modal_desc: "Comprehensive social media account management aimed at building your brand voice, engaging targeted audiences, and boosting overall conversion rates.",
-        p2_modal_desc: "Custom website development built with responsive designs, lightning-fast performance, and optimal user experience standards.",
-        p3_modal_desc: "Targeted paid advertising strategies across platforms like Google and Meta to reach ideal buyers and maximize return on ad spend.",
-        p5_modal_desc: "E-commerce solutions engineered to drive online sales with seamless checkout flows, secure payment gateways, and order management.",
-        p7_modal_desc: "Search engine optimization (SEO) techniques designed to bring your website to top search rankings and increase organic web traffic.",
+        p1_modal_desc: "Architected a scalable single- and multi-vendor marketplace with granular RBAC permissions for Administrators, Vendors, and Customers, backed by MySQL.",
+        p2_modal_desc: "Built a dynamic business platform and custom CMS with automated static HTML generation, SEO tag management, XML sitemap sync, and scheduled database backups.",
+        p3_modal_desc: "Developed a relational MySQL-backed healthcare platform streamlining real-time matching between donors, hospitals, and urgent blood requests.",
+        p5_modal_desc: "Engineered responsive e-commerce interfaces and product workflows with clear structure and fast page performance.",
+        p7_modal_desc: "Implemented technical SEO fundamentals including semantic markup, canonical tags, JSON-LD structured data, sitemap synchronization, and load speed improvements.",
 
         // Footer
-        footer_desc: "A digital agency dedicated to empowering businesses with web development, SEO optimization, social media management, and targeted ad campaigns.",
+        footer_desc: "Full-Stack Web Developer & Software Engineer (B.Sc. in Computer Science) with 3+ years of experience in PHP (OOP), Laravel, Livewire, JavaScript, Tailwind CSS, and MySQL. Open to Remote & Relocation to Europe.",
         footer_title_links: "Quick Links",
-        footer_title_services: "Our Core Services",
-        f_service_1: "Social Media Management",
-        f_service_2: "Targeted Paid Ads",
-        f_service_3: "Web & App Development",
-        f_service_4: "Search Engine Optimization (SEO)",
-        footer_title_newsletter: "Newsletter",
-        footer_newsletter_text: "Subscribe to receive the latest digital strategies and technical solutions.",
-        footer_btn_subscribe: "Subscribe Now",
-        footer_copyright: "© 2026 Al-Sorory Digital Marketing & Software. All rights reserved.",
+        footer_title_services: "Core Stack",
+        f_service_1: "PHP (OOP), Laravel & Livewire",
+        f_service_2: "MySQL, SQLite & Query Tuning",
+        f_service_3: "JavaScript, Tailwind & Bootstrap 5",
+        f_service_4: "RESTful APIs, RBAC & Technical SEO",
+        footer_title_newsletter: "Direct Inquiries",
+        footer_newsletter_text: "Open to remote roles, European relocation, and full-stack engineering opportunities.",
+        footer_btn_subscribe: "Send",
+        footer_copyright: "© 2026 Ahmed Abdullah Al-Sorori. All rights reserved.",
 
-        // Packages
-        pricing_badge: "Flexible Plans & Pricing",
-        pricing_title: "Choose Your Right Package and Start Your Success Journey!",
-        pricing_subtitle: "We have provided you with carefully studied options to suit your project size and budget, starting from smart savings packages to wide control and spread packages.",
-        monthly_plans_heading: "First: Monthly Account Management Packages",
-        monthly_plans_subheading: "(Includes: Plan preparation, content writing, designs, ad funding, and response management)",
-        
-        plan_startup_tag: "Startups",
-        plan_startup_title: "Launch Package",
-        plan_startup_desc: "Dedicated to startups and businesses looking to build their initial presence.",
-        feat_1: "Custom marketing & strategy plan",
-        feat_2: "Engaging and audience-aligned content writing",
-        feat_3: "8 professional ad posts",
-        feat_4: "Ad funding targeting 120,000 people",
-        feat_5: "Engagement tracking & response management",
-        feat_6: "Monthly performance & growth evaluation report",
-        
-        most_popular: "Most Popular 🔥",
-        plan_growth_tag: "Entrepreneurs",
-        plan_growth_title: "Expansion Package",
-        plan_growth_desc: "Dedicated to entrepreneurs and project owners to boost engagement and sales.",
-        feat_growth_1: "Comprehensive professional marketing plan",
-        feat_growth_2: "Diverse creative content creation",
-        feat_growth_3: "12 attractive ad posts",
-        feat_growth_4: "Ad funding reaching up to 200,000 people",
-        feat_growth_5: "Effective comment & message management",
-        feat_growth_6: "Contests management & engagement boost",
-        feat_growth_7: "Comprehensive and detailed monthly report",
+        // Packages / Skills Overview
+        pricing_badge: "International Mobility & Roles",
+        pricing_title: "Ready for Remote Teams & Relocation to Europe",
+        pricing_subtitle: "Targeting full-stack web developer and software engineer opportunities (Remote or Relocation / Visa sponsorship in the Netherlands, Germany, and the EU).",
+        monthly_plans_heading: "Core Engineering Pillars",
+        monthly_plans_subheading: "(B.Sc. in Computer Science • 3+ Years Hands-On Experience)",
 
-        plan_leadership_tag: "Institutions & Brands",
-        plan_leadership_title: "Leadership Package",
-        plan_leadership_desc: "Dedicated to institutions and brands aiming for maximum digital impact.",
-        feat_lead_1: "Advanced and active marketing plan",
-        feat_lead_2: "Precise creative and targeted content",
-        feat_lead_3: "16 luxurious ad posts",
-        feat_lead_4: "Ad funding covering 260,000 people",
-        feat_lead_5: "Complete professional account management",
-        feat_lead_6: "Organizing contests and promotional offers",
-        feat_lead_7: "Direct and accurate analytical report",
+        plan_startup_tag: "Backend & APIs",
+        plan_startup_title: "PHP, Laravel & Livewire",
+        plan_startup_desc: "Scalable application logic, RESTful APIs, MVC architecture, and RBAC.",
+        feat_1: "Object-Oriented PHP (OOP) & MVC structure",
+        feat_2: "Laravel & Livewire reactive workflows",
+        feat_3: "RESTful API design & integration",
+        feat_4: "Role-Based Access Control (RBAC)",
+        feat_5: "Custom CMS & admin control panels",
+        feat_6: "Automated backups & caching utilities",
 
-        per_month: "/ month",
-        subscribe_btn: "Subscribe Now",
+        most_popular: "Core Stack 🔥",
+        plan_growth_tag: "Full-Stack Delivery",
+        plan_growth_title: "Frontend & Databases",
+        plan_growth_desc: "Responsive UI engineering paired with normalized relational databases.",
+        feat_growth_1: "JavaScript (ES6+), HTML5 & CSS3",
+        feat_growth_2: "Tailwind CSS & Bootstrap 5 interfaces",
+        feat_growth_3: "MySQL & SQLite relational schema design",
+        feat_growth_4: "SQL query optimization & data integrity",
+        feat_growth_5: "Wireframing & UI/UX collaboration in Figma",
+        feat_growth_6: "Technical SEO & structured metadata",
+        feat_growth_7: "Git, GitHub, Composer, NPM, Vite & Postman",
 
-        ads_plans_heading: "Second: Sponsored Ads Packages (Facebook & Instagram)",
-        ads_plans_subheading: "Real and targeted reach to your audience at minimal costs",
-        silver_table_title: "Silver Packages (Standard)",
-        silver_table_sub: "An excellent choice for launching and continuous testing",
-        gold_table_title: "Gold Packages (Intensive)",
-        gold_table_sub: "For wide deployment, tight control, and market supremacy",
-        
-        th_duration: "Duration",
-        th_price: "Price (YER)",
-        th_reach: "Approx. Reach",
+        plan_leadership_tag: "Global Opportunities",
+        plan_leadership_title: "Remote & EU Relocation",
+        plan_leadership_desc: "Prepared for international engineering teams and relocation to Europe.",
+        feat_lead_1: "Open to Remote full-stack & backend roles",
+        feat_lead_2: "Open to Relocation / Visa sponsorship (EU)",
+        feat_lead_3: "Target hubs: Netherlands, Germany & Europe",
+        feat_lead_4: "English (Professional Working Proficiency)",
+        feat_lead_5: "Arabic (Native)",
+        feat_lead_6: "Portfolio: eahmedalsorori.vercel.app",
+        feat_lead_7: "LinkedIn: linkedin.com/in/eahmed-alsorori",
 
-        d_3days: "3 Days",
-        d_5days: "5 Days",
-        d_7days: "7 Days",
-        d_10days: "10 Days",
-        d_15days: "15 Days",
-        d_20days: "20 Days",
-        d_30days: "30 Days",
+        per_month: "• 3+ Yrs",
+        subscribe_btn: "Get In Touch",
 
-        custom_package_note: "💡 Note: We also offer custom packages tailored precisely to match your exact goals and budget.",
-        cta_title: "Contact Us Now and Take Your First Step",
-        cta_subtitle: "Our dedicated team is ready to answer your inquiries and design the optimal package for your business growth.",
+        ads_plans_heading: "Verified Profiles & Direct Channels",
+        ads_plans_subheading: "Review code repositories, project architecture, and professional background",
+        silver_table_title: "Engineering Profiles",
+        silver_table_sub: "Code, architecture & career overview",
+        gold_table_title: "Direct Contact Channels",
+        gold_table_sub: "Email, phone & instant messaging",
 
-        // About Us
-        "about.hero.badge": "About Us",
-        "about.hero.title": "We Innovate Digital Solutions to Grow Your Business",
-        "about.hero.description": "A full-service digital marketing agency combining creativity, passion, and data to help brands grow and excel in the digital world.",
-        "about.story.title": "Our Story & Passion for Growth",
-        "about.story.p1": "AL-Sorori agency was founded with a clear vision: to revolutionize how businesses connect with their customers online. We don't just provide marketing services; we build long-term strategic partnerships that yield real results.",
-        "about.story.p2": "Our team possesses extensive experience in ad campaign management, brand identity design, web development, and content creation to ensure your brand reaches its full potential.",
-        "about.stats.projects": "Successful Projects",
-        "about.stats.clients": "Happy Clients",
-        "about.stats.years": "Years Experience",
-        "about.box.title": "Why Clients Choose Us?",
-        "about.box.point1": "Data-driven strategies and precise analytics.",
-        "about.box.point2": "Responsive designs and modern software solutions.",
-        "about.box.point3": "Continuous technical support and objective tracking.",
-        "about.values.mainTitle": "Our Vision & Values",
-        "about.values.mainSub": "The principles that guide every step we take",
-        "about.values.visionTitle": "Our Vision",
-        "about.values.visionDesc": "To be the leading innovative marketing and technology agency in the region, and the primary partner for startups and large enterprises.",
-        "about.values.missionTitle": "Our Mission",
-        "about.values.missionDesc": "Empowering our clients to achieve maximum growth through creative campaigns and carefully engineered digital solutions.",
-        "about.values.valuesTitle": "Our Values",
-        "about.values.valuesDesc": "Complete transparency with clients, continuous innovation, and strict commitment to deadlines and high quality.",
+        th_duration: "Channel",
+        th_price: "Handle / Details",
+        th_reach: "Status",
 
-        // Contact Us
-        "contact.hero.badge": "Contact Us",
-        "contact.hero.title": "We're Here to Help You Launch Your Project",
-        "contact.hero.description": "Have a question, a project idea, or need marketing advice? Get in touch today, and our team will get back to you promptly.",
-        "contact.info.title": "Contact Information",
-        "contact.info.sub": "Feel free to reach out via any of the following channels or visit us.",
+        d_3days: "Portfolio",
+        d_5days: "LinkedIn",
+        d_7days: "GitHub",
+        d_10days: "Primary Email",
+        d_15days: "Secondary Email",
+        d_20days: "Phone / Call",
+        d_30days: "WhatsApp",
+
+        custom_package_note: "📌 Portfolio: https://eahmedalsorori.vercel.app/ | LinkedIn: https://www.linkedin.com/in/eahmed-alsorori",
+        cta_title: "Let’s Connect on Remote or European Opportunities",
+        cta_subtitle: "Reach out directly via email, LinkedIn, or the contact form for interviews and engineering roles.",
+
+        // About Section
+        "about.hero.badge": "About Me",
+        "about.hero.title": "Ahmed Abdullah Al-Sorori — Full-Stack Web Developer",
+        "about.hero.description": "B.Sc. in Computer Science with 3+ years of hands-on experience building scalable web applications, RESTful APIs, and relational MySQL databases. Open to Remote & Relocation to Europe.",
+        "about.story.title": "Engineering Background & Approach",
+        "about.story.p1": "I am a Full-Stack Web Developer and Software Engineer holding a Bachelor of Science in Computer Science (2020–2024) with 3+ years of experience designing, building, and deploying web applications using PHP (OOP), Laravel, Livewire, JavaScript, Tailwind CSS, and MySQL.",
+        "about.story.p2": "My work spans multi-vendor marketplaces, healthcare platforms, booking portals, and custom CMS dashboards with automated static HTML generation, dynamic SEO metadata, XML sitemaps, and automated database backups.",
+        "about.stats.projects": "Years Experience",
+        "about.stats.clients": "Core Stack Mastery",
+        "about.stats.years": "EU & Remote Ready",
+        "about.box.title": "Why International Teams Consider Me",
+        "about.box.point1": "Strong CS foundation in algorithms, data structures, and relational database design.",
+        "about.box.point2": "Practical full-stack experience with PHP (OOP), Laravel, Livewire, JavaScript, and MySQL.",
+        "about.box.point3": "Ready for remote collaboration or relocation/visa sponsorship in Europe (Netherlands, Germany, EU).",
+        "about.values.mainTitle": "Focus, Standards & Goals",
+        "about.values.mainSub": "How I approach software engineering and global opportunities",
+        "about.values.visionTitle": "European & Remote Goal",
+        "about.values.visionDesc": "Join an international engineering team in a remote role or relocate to Europe (Netherlands, Germany, EU) to build reliable web products.",
+        "about.values.missionTitle": "Technical Execution",
+        "about.values.missionDesc": "Write clean, maintainable code, design normalized MySQL schemas, optimize queries, and ship responsive interfaces.",
+        "about.values.valuesTitle": "Communication & Reliability",
+        "about.values.valuesDesc": "Clear asynchronous communication, ownership from wireframing to production, and continuous learning (including TypeScript & software engineering fundamentals).",
+
+        // Contact Section
+        "contact.hero.badge": "Contact",
+        "contact.hero.title": "Get in Touch With Ahmed Al-Sorori",
+        "contact.hero.description": "Open to international remote roles, relocation/visa sponsorship to Europe (Netherlands, Germany, EU), and full-stack engineering inquiries.",
+        "contact.info.title": "Contact Details",
+        "contact.info.sub": "Connect directly via email, LinkedIn, GitHub, or phone",
         "contact.info.phone": "Phone & WhatsApp",
         "contact.info.email": "Email Address",
-        "contact.info.address": "Location",
-        "contact.info.github": "GitHub Profile",
-        "contact.info.github_value": "www.github.com/ahmedalsorori",
-        "contact.info.linkedin": "LinkedIn Profile",
-        "contact.info.linkedin_value": "www.linkedin.com/in/e.ahmedal.sorori",
-        "contact.info.address_value": "Republic of Yemen - Sana'a, Capital Secretariat",
-        "contact.info.hours": "Working Hours",
-        "contact.info.hours_value": "Sat - Thu: 9:00 AM - 1:00 PM",
-        "contact.form.title": "Send Us a Message",
+        "contact.info.address": "Location & Mobility",
+        "contact.info.github": "GitHub",
+        "contact.info.github_value": "github.com/eahmedalsorori",
+        "contact.info.linkedin": "LinkedIn",
+        "contact.info.linkedin_value": "linkedin.com/in/eahmed-alsorori",
+        "contact.info.address_value": "Sana'a, Yemen — Open to Remote & Relocation to Europe",
+        "contact.info.hours": "Availability",
+        "contact.info.hours_value": "Open to Remote & EU Relocation Opportunities",
+        "contact.form.title": "Send a Direct Message",
         "contact.form.name": "Full Name",
-        "contact.form.name_ph": "Enter your full name",
+        "contact.form.name_ph": "Enter your name",
         "contact.form.email": "Email Address",
-        "contact.form.email_ph": "e.ahmedal.sorori@gmail.com",
+        "contact.form.email_ph": "ahmedalsarori881@gmail.com",
         "contact.form.phone": "Phone / WhatsApp",
-        "contact.form.phone_ph": "+967-772-223-904",
-        "contact.form.service": "Required Service",
-        "contact.form.service_select": "Select a service...",
-        "contact.form.service_web": "Web & System Development",
-        "contact.form.service_marketing": "Digital Marketing & Account Management",
-        "contact.form.service_ads": "Sponsored Ads",
-        "contact.form.service_design": "Branding & UI/UX Design",
-        "contact.form.service_other": "Consultation / Other",
+        "contact.form.phone_ph": "+967 772 223 904",
+        "contact.form.service": "Opportunity / Inquiry Type",
+        "contact.form.service_select": "Select an option...",
+        "contact.form.service_web": "Remote Full-Stack / Software Engineer Role",
+        "contact.form.service_marketing": "Relocation / Visa Sponsorship (Europe / EU)",
+        "contact.form.service_ads": "Full-Stack Web & MySQL System Project",
+        "contact.form.service_design": "Frontend / UI & Technical SEO",
+        "contact.form.service_other": "General Inquiry",
         "contact.form.message": "Message Details",
-        "contact.form.message_ph": "Describe your project or inquiry here...",
+        "contact.form.message_ph": "Share details about the role, company, relocation timeline, or project...",
         "contact.form.submit": "Send Message"
+    },
+
+    ar: {
+        doc_title: "أحمد عبدالله السروري | مطور ويب شامل ومهندس برمجيات",
+        logo: "أحمد السروري",
+        name_logo: "أحمد السروري",
+        site_logo: "أحمد السروري",
+        startProj: "تواصل معي",
+        btn_start_project: "← تواصل معي",
+        btn_lang: "EN",
+
+        // القائمة الرئيسية
+        home: "الرئيسية",
+        services: "الخدمات",
+        works: "معرض الأعمال",
+        package: "المهارات",
+        about: "من أنا",
+        contact: "تواصل معي",
+        nav_home: "الرئيسية",
+        m_nav_home: "الرئيسية",
+        nav_services: "الخدمات",
+        m_nav_services: "الخدمات",
+        nav_works: "معرض الأعمال",
+        m_nav_works: "معرض الأعمال",
+        nav_packages: "المهارات",
+        m_nav_packages: "المهارات",
+        nav_about: "من أنا",
+        m_nav_about: "من أنا",
+        nav_contact: "تواصل معي",
+        m_nav_contact: "تواصل معي",
+
+        // القسم الرئيسي
+        badge: "متاح للعمل عن بُعد والانتقال إلى أوروبا (هولندا، ألمانيا، EU)",
+        titleGold: "مطور ويب شامل",
+        titleMain: "ومهندس برمجيات",
+        desc: "بكالوريوس علوم الحاسوب مع خبرة تزيد عن 3 سنوات في بناء تطبيقات الويب وواجهات البرمجة وقواعد البيانات العلائقية باستخدام PHP و Laravel و Livewire و JavaScript و Tailwind CSS و MySQL، ومتاح للعمل عن بُعد والانتقال إلى أوروبا.",
+        btnStartNow: "تواصل معي الآن",
+        growth: "الخبرة",
+        s1: "سنوات خبرة (+3)",
+        s2: "أنظمة ومنصات",
+        s3: "عمل عن بُعد وأوروبا",
+
+        // الثيمات
+        theme_king_name_themes: "المظهر",
+        theme_name_themes: "المظهر",
+        theme_light: "فاتح ⚪",
+        theme_light_modern: "فاتح عصري 🔵",
+        theme_dark: "داكن ⚫",
+        theme_dark_modern: "داكن عصري 🟣",
+        theme_gold_luxury: "ذهبي فاخر 🟡",
+        phone_theme_king_name_themes: "🎨",
+        phone_theme_name_themes: "🎨",
+        phone_theme_name_light: "فاتح ⚪",
+        phone_theme_name_light_modern: "فاتح عصري 🔵",
+        phone_theme_name_dark: "داكن ⚫",
+        phone_theme_name_dark_modern: "داكن عصري 🟣",
+        phone_theme_name_gold_luxury: "ذهبي فاخر 🟡",
+
+        // العناوين والفلترة
+        works_badge: "معرض الأعمال الهندسية",
+        works_title: "منصات ويب وأنظمة قواعد بيانات متكاملة",
+        works_desc: "نماذج مختارة من تطبيقات الويب، الأسواق متعددة البائعين، المنصات الصحية، لوحات التحكم المخصصة، وتحسين محركات البحث التقني.",
+        filter_all: "الكل",
+        filter_marketing: "صلاحيات RBAC",
+        filter_ads: "المنصات الصحية والحجز",
+        filter_web: "منصات الويب ولوحات CMS",
+        filter_seo: "تحسين SEO التقني",
+
+        // البادجات والأزرار
+        badge_social_mgmt: "متجر وصلاحيات RBAC",
+        badge_web_dev: "تطوير ويب شامل",
+        badge_paid_ads: "منصة صحية",
+        badge_ecom: "تجارة إلكترونية",
+        badge_seo: "تحسين SEO التقني",
+        order_now: "عرض التفاصيل ←",
+
+        works_hero_badge: "نظرة على المشاريع والهندسة",
+        works_hero_title: "أنظمة وتطبيقات ويب مبنية بمعايير واضحة",
+        works_hero_subtitle: "تركيز على الكود النظيف، قواعد البيانات العلائقية المنظمة، صلاحيات الوصول، والواجهات المتجاوبة.",
+        works_hero_img_tag: "هندسة ويب قابلة للتوسع",
+        works_feat_1: "كود نظيف وقابل للصيانة",
+        works_feat_2: "أداء MySQL وواجهات متجاوبة",
+
+        // نصوص المشاريع
+        p1_title: "منصة تجارة إلكترونية متعددة البائعين",
+        p1_item1: "صلاحيات وصول RBAC دقيقة للمسؤولين والتجار والعملاء.",
+        p1_item2: "إدارة مستقلة للمتاجر والمنتجات وعمليات الطلب.",
+        p1_item3: "مبنية بـ Laravel و Livewire و Tailwind CSS و MySQL.",
+        p1_tag: "متجر وصلاحيات RBAC",
+
+        p2_title: "منصة مؤسسية ديناميكية ولوحة تحكم CMS مخصصة",
+        p2_desc: "لوحة إدارة مخصصة تتضمن توليد صفحات HTML ثابتة تلقائياً، إدارة وسوم SEO الديناميكية، مزامنة XML Sitemap، والنسخ الاحتياطي التلقائي لقواعد البيانات.",
+        p2_tag: "لوحة CMS و SEO",
+
+        p3_title: "منصة بنك الدم الرقمي اليمني",
+        p3_desc: "منصة ويب صحية مركزية مدعومة بقاعدة بيانات علائقية MySQL لربط المتبرعين والمستشفيات والطلبات العاجلة بشكل فوري.",
+        p3_tag: "منصة صحية",
+
+        p4_title: "بوابة حجز ومواعيد عيادات الأسنان",
+        p4_desc: "بوابة متجاوبة لتنظيم مواعيد المرضى وعرض الخدمات الطبية مع تسهيل إجراءات الحجز والتنبيهات.",
+        p4_tag: "بوابة حجز",
+
+        p5_title: "أنظمة وواجهات التجارة الإلكترونية",
+        p5_desc: "واجهات متاجر وعرض منتجات سريعة ومتجاوبة بتنظيم واضح للكتالوج وتجربة تصفح سلسة.",
+        p5_tag: "تجارة إلكترونية",
+
+        p6_title: "تطوير الويب الشامل والعمل عن بُعد",
+        p6_desc: "تسليم حلول ويب متكاملة من النماذج الأولية في Figma وحتى النشر باستخدام Git و GitHub و Composer و NPM و Vite و Postman.",
+        p6_modal_desc: "التعاون مع فرق العمل عن بُعد لتسليم تطبيقات ويب موثقة وقابلة للصيانة مع تحسين استعلامات SQL وواجهات متجاوبة.",
+        p6_ft1: "نماذج Figma وواجهات متجاوبة بـ Tailwind CSS و Bootstrap 5.",
+        p6_ft2: "برمجة خلفية بـ PHP (OOP) و Laravel و Livewire و RESTful APIs.",
+        p6_ft3: "تصميم قواعد بيانات MySQL و SQLite وأتمتة النسخ الاحتياطي.",
+        p6_ft4: "إدارة الإصدارات عبر Git/GitHub وسير عمل النشر.",
+        view_details: "تفاصيل المشروع",
+
+        p7_title: "تحسين محركات البحث التقني والأداء",
+        p7_desc: "تحسين قابلية الأرشفة والأداء عبر البيانات المنظمة ووسوم Open Graph وخرائط XML والتخزين المؤقت وتحسين الموارد.",
+        p7_tag: "تحسين SEO التقني",
+
+        // النافذة المنبثقة
+        modal_features_title: "أبرز الجوانب التقنية",
+        modal_order_now: "تواصل بخصوص هذا المشروع",
+        modal_close: "إغلاق",
+        p1_modal_desc: "تصميم سوق إلكتروني يدعم صلاحيات الوصول RBAC للمسؤولين والتجار والعملاء مع قاعدة بيانات MySQL منظمة.",
+        p2_modal_desc: "بناء منصة ولوحة تحكم مخصصة مع توليد HTML الثابت، إدارة وسوم SEO، مزامنة Sitemap، والنسخ الاحتياطي التلقائي.",
+        p3_modal_desc: "تطوير منصة صحية بقاعدة بيانات MySQL لتسهيل ربط المتبرعين والمستشفيات والطلبات العاجلة.",
+        p5_modal_desc: "تطوير واجهات متاجر وعرض منتجات سريعة ومتجاوبة مع تنظيم واضح للأقسام والطلبات.",
+        p7_modal_desc: "تطبيق أساسيات SEO التقني بما في ذلك البيانات المنظمة، روابط canonical، مزامنة Sitemaps، وتحسين سرعة التحميل.",
+
+        // الفوتر
+        footer_desc: "مطور ويب شامل ومهندس برمجيات (بكالوريوس علوم الحاسوب) بخبرة تزيد عن 3 سنوات في PHP و Laravel و Livewire و JavaScript و Tailwind CSS و MySQL، ومتاح للعمل عن بُعد والانتقال إلى أوروبا.",
+        footer_title_links: "روابط سريعة",
+        footer_title_services: "التقنيات الأساسية",
+        f_service_1: "PHP (OOP) و Laravel و Livewire",
+        f_service_2: "MySQL و SQLite وتحسين الاستعلامات",
+        f_service_3: "JavaScript و Tailwind و Bootstrap 5",
+        f_service_4: "RESTful APIs و RBAC و SEO التقني",
+        footer_title_newsletter: "التواصل المباشر",
+        footer_newsletter_text: "متاح للفرص عن بُعد والانتقال إلى أوروبا ومشاريع تطوير الويب الشامل.",
+        footer_btn_subscribe: "إرسال",
+        footer_copyright: "© 2026 أحمد عبدالله السروري. جميع الحقوق محفوظة.",
+
+        // المهارات والفرص الدولية
+        pricing_badge: "الفرص الدولية والانتقال إلى أوروبا",
+        pricing_title: "جاهز للعمل عن بُعد والانتقال إلى أوروبا",
+        pricing_subtitle: "أستهدف فرص مطور ويب شامل ومهندس برمجيات (عمل عن بُعد أو انتقال / كفالة فيزا في هولندا وألمانيا والاتحاد الأوروبي).",
+        monthly_plans_heading: "المحاور الهندسية الأساسية",
+        monthly_plans_subheading: "(بكالوريوس علوم الحاسوب • خبرة عملية +3 سنوات)",
+
+        plan_startup_tag: "البرمجة الخلفية و APIs",
+        plan_startup_title: "PHP و Laravel و Livewire",
+        plan_startup_desc: "منطق تطبيقات قابل للتوسع، RESTful APIs، هيكلة MVC، وصلاحيات RBAC.",
+        feat_1: "برمجة كائنية PHP (OOP) وهيكلة MVC",
+        feat_2: "تطوير تفاعلي بـ Laravel و Livewire",
+        feat_3: "تصميم وربط RESTful APIs",
+        feat_4: "صلاحيات الوصول المبنية على الأدوار RBAC",
+        feat_5: "لوحات تحكم CMS مخصصة",
+        feat_6: "نسخ احتياطي تلقائي وتخزين مؤقت",
+
+        most_popular: "التخصص الأساسي 🔥",
+        plan_growth_tag: "تطوير شامل",
+        plan_growth_title: "الواجهات وقواعد البيانات",
+        plan_growth_desc: "واجهات متجاوبة مقترنة بقواعد بيانات علائقية منظمة.",
+        feat_growth_1: "JavaScript (ES6+) و HTML5 و CSS3",
+        feat_growth_2: "واجهات متجاوبة بـ Tailwind CSS و Bootstrap 5",
+        feat_growth_3: "تصميم قواعد بيانات MySQL و SQLite",
+        feat_growth_4: "تحسين استعلامات SQL وضمان تكامل البيانات",
+        feat_growth_5: "تصميم النماذج الأولية والواجهات في Figma",
+        feat_growth_6: "تحسين محركات البحث التقني SEO",
+        feat_growth_7: "Git و GitHub و Composer و NPM و Vite و Postman",
+
+        plan_leadership_tag: "التوجه الدولي",
+        plan_leadership_title: "العمل عن بُعد وأوروبا",
+        plan_leadership_desc: "جاهز للفرق الهندسية الدولية والانتقال إلى أوروبا.",
+        feat_lead_1: "متاح لأدوار Full-Stack والبرمجة عن بُعد",
+        feat_lead_2: "متاح للانتقال / كفالة الفيزا (أوروبا)",
+        feat_lead_3: "الوجهات المستهدفة: هولندا وألمانيا وأوروبا",
+        feat_lead_4: "الإنجليزية (إجادة عملية مهنية)",
+        feat_lead_5: "العربية (اللغة الأم)",
+        feat_lead_6: "الموقع: eahmedalsorori.vercel.app",
+        feat_lead_7: "لينكدإن: linkedin.com/in/eahmed-alsorori",
+
+        per_month: "• +3 سنوات",
+        subscribe_btn: "تواصل معي",
+
+        ads_plans_heading: "الحسابات وقنوات التواصل المباشرة",
+        ads_plans_subheading: "استعراض المشاريع والملف المهني وقنوات التواصل",
+        silver_table_title: "الملفات التقنية والمهنية",
+        silver_table_sub: "البرمجيات والخبرات",
+        gold_table_title: "قنوات التواصل المباشر",
+        gold_table_sub: "البريد والهاتف والرسائل",
+
+        th_duration: "القناة",
+        th_price: "الرابط / التفاصيل",
+        th_reach: "الحالة",
+
+        d_3days: "الموقع الشخصي",
+        d_5days: "لينكدإن",
+        d_7days: "جيت هب",
+        d_10days: "البريد الأساسي",
+        d_15days: "البريد البديل",
+        d_20days: "الاتصال المباشر",
+        d_30days: "واتساب",
+
+        custom_package_note: "📌 الموقع: https://eahmedalsorori.vercel.app/ | لينكدإن: https://www.linkedin.com/in/eahmed-alsorori",
+        cta_title: "لنتواصل بخصوص الفرص عن بُعد أو الانتقال إلى أوروبا",
+        cta_subtitle: "تواصل مباشرة عبر البريد أو لينكدإن أو نموذج التواصل للفرص الهندسية والمقابلات.",
+
+        // صفحة من أنا
+        "about.hero.badge": "من أنا",
+        "about.hero.title": "أحمد عبدالله السروري — مطور ويب شامل",
+        "about.hero.description": "بكالوريوس علوم الحاسوب مع خبرة تزيد عن 3 سنوات في بناء تطبيقات الويب وواجهات البرمجة وقواعد البيانات العلائقية MySQL، ومتاح للعمل عن بُعد والانتقال إلى أوروبا.",
+        "about.story.title": "الخلفية الهندسية والمنهجية",
+        "about.story.p1": "أنا مطور ويب شامل ومهندس برمجيات حاصل على بكالوريوس علوم الحاسوب (2020–2024) مع خبرة تزيد عن 3 سنوات في تصميم وبناء ونشر تطبيقات الويب باستخدام PHP و Laravel و Livewire و JavaScript و Tailwind CSS و MySQL.",
+        "about.story.p2": "تشمل أعمالي أسواقاً متعددة البائعين، ومنصات صحية، وبوابات حجز، ولوحات تحكم مخصصة مع توليد HTML الثابت تلقائياً، وإدارة وسوم SEO الديناميكية، ومزامنة Sitemap، والنسخ الاحتياطي التلقائي.",
+        "about.stats.projects": "سنوات خبرة",
+        "about.stats.clients": "تقنيات متكاملة",
+        "about.stats.years": "عن بُعد وأوروبا",
+        "about.box.title": "لماذا أنا مناسب للفرق الدولية",
+        "about.box.point1": "أساس قوي في علوم الحاسوب والخوارزميات وهياكل البيانات وقواعد البيانات العلائقية.",
+        "about.box.point2": "خبرة عملية في PHP و Laravel و Livewire و JavaScript و Tailwind CSS و MySQL.",
+        "about.box.point3": "جاهز للعمل عن بُعد أو الانتقال إلى أوروبا (هولندا، ألمانيا، الاتحاد الأوروبي).",
+        "about.values.mainTitle": "التركيز والمعايير والأهداف",
+        "about.values.mainSub": "منهجيتي في هندسة البرمجيات والفرص الدولية",
+        "about.values.visionTitle": "الهدف الأوروبي والدولي",
+        "about.values.visionDesc": "الانضمام لفريق هندسي دولي عن بُعد أو الانتقال إلى أوروبا (هولندا، ألمانيا، EU) لبناء منتجات ويب موثوقة.",
+        "about.values.missionTitle": "التنفيذ التقني",
+        "about.values.missionDesc": "كتابة كود نظيف وقابل للصيانة، وتصميم قواعد بيانات MySQL منظمة، وتحسين الاستعلامات والواجهات.",
+        "about.values.valuesTitle": "التواصل والالتزام",
+        "about.values.valuesDesc": "تواصل واضح عن بُعد، ومتابعة المشروع من النماذج الأولية وحتى النشر، وتطوير مستمر للمهارات.",
+
+        // صفحة التواصل
+        "contact.hero.badge": "تواصل معي",
+        "contact.hero.title": "تواصل مع أحمد السروري",
+        "contact.hero.description": "متاح للفرص الدولية والعمل عن بُعد والانتقال إلى أوروبا (هولندا، ألمانيا، EU) والاستفسارات الهندسية.",
+        "contact.info.title": "معلومات التواصل",
+        "contact.info.sub": "تواصل مباشرة عبر البريد أو لينكدإن أو جيت هب أو الهاتف",
+        "contact.info.phone": "الهاتف وواتساب",
+        "contact.info.email": "البريد الإلكتروني",
+        "contact.info.address": "الموقع والجاهزية",
+        "contact.info.github": "جيت هب",
+        "contact.info.github_value": "github.com/eahmedalsorori",
+        "contact.info.linkedin": "لينكدإن",
+        "contact.info.linkedin_value": "linkedin.com/in/eahmed-alsorori",
+        "contact.info.address_value": "صنعاء، اليمن — متاح للعمل عن بُعد والانتقال إلى أوروبا",
+        "contact.info.hours": "الجاهزية",
+        "contact.info.hours_value": "متاح للفرص عن بُعد والانتقال إلى أوروبا",
+        "contact.form.title": "أرسل رسالة مباشرة",
+        "contact.form.name": "الاسم الكامل",
+        "contact.form.name_ph": "أدخل اسمك",
+        "contact.form.email": "البريد الإلكتروني",
+        "contact.form.email_ph": "ahmedalsarori881@gmail.com",
+        "contact.form.phone": "الهاتف / واتساب",
+        "contact.form.phone_ph": "+967 772 223 904",
+        "contact.form.service": "نوع الفرصة أو الاستفسار",
+        "contact.form.service_select": "اختر الخيار...",
+        "contact.form.service_web": "وظيفة مطور ويب شامل / مهندس برمجيات عن بُعد",
+        "contact.form.service_marketing": "فرصة انتقال / كفالة فيزا إلى أوروبا",
+        "contact.form.service_ads": "مشروع تطوير ويب وقواعد بيانات MySQL",
+        "contact.form.service_design": "واجهات أمامية و SEO تقني",
+        "contact.form.service_other": "استفسار عام",
+        "contact.form.message": "تفاصيل الرسالة",
+        "contact.form.message_ph": "اكتب تفاصيل الوظيفة أو الشركة أو موعد الانتقال أو المشروع...",
+        "contact.form.submit": "إرسال الرسالة"
     }
 };
 
 // ==========================================
-// 2. نظام الثيمات الموحد (Theme System)
+// 2. Theme System
 // ==========================================
 function toggleThemeMenu(menuId = 'theme-menu-desktop', event = null) {
     if (event) event.stopPropagation();
@@ -579,7 +574,7 @@ function changeTheme(themeName, themeKey) {
     body.classList.add(themeName);
 
     if (themeKey) {
-        const localizedLabel = translations[currentLang][themeKey] || themeKey;
+        const localizedLabel = (translations[currentLang] && translations[currentLang][themeKey]) || themeKey;
         document.querySelectorAll('.current-theme-label, #current-theme-label').forEach(elem => {
             elem.textContent = localizedLabel;
             elem.setAttribute('data-i18n', themeKey);
@@ -601,7 +596,7 @@ function closeAllThemeMenus(exceptMenu = null) {
 }
 
 // ==========================================
-// 3. نظام قائمة الجوال (Mobile Menu)
+// 3. Mobile Menu
 // ==========================================
 function toggleMobileMenu() {
     const mobileMenu = document.getElementById('mobile-menu');
@@ -619,35 +614,35 @@ function toggleMobileMenu() {
 }
 
 // ==========================================
-// 4. نظام الترجمة الموحد والشامل
+// 4. Unified Translation System
 // ==========================================
 function updateLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('app_lang', lang);
-    localStorage.setItem('preferred_language', lang);
+    const targetLang = translations[lang] ? lang : 'en';
+    currentLang = targetLang;
+    localStorage.setItem('app_lang', targetLang);
+    localStorage.setItem('preferred_language', targetLang);
 
     const html = document.documentElement;
-    html.setAttribute('lang', lang);
-    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    html.setAttribute('lang', targetLang);
+    html.setAttribute('dir', targetLang === 'ar' ? 'rtl' : 'ltr');
 
-    // 1. تحديث زر تغيير اللغة
-    const langBtnText = document.querySelector('.lang-text');
-    if (langBtnText) langBtnText.innerText = translations[lang]['btn_lang'];
+    const langBtnText = document.querySelector('.lang-text') || document.getElementById('lang-btn-text');
+    if (langBtnText && translations[targetLang]['btn_lang']) {
+        langBtnText.innerText = translations[targetLang]['btn_lang'];
+    }
 
-    // 2. ترجمة العناصر المعتمدة على data-i18n
     document.querySelectorAll('[data-i18n]').forEach(elem => {
         const key = elem.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
+        if (translations[targetLang] && translations[targetLang][key]) {
             if (elem.tagName === 'INPUT' || elem.tagName === 'TEXTAREA') {
-                elem.placeholder = translations[lang][key];
+                elem.placeholder = translations[targetLang][key];
             } else {
-                elem.innerText = translations[lang][key];
+                elem.innerText = translations[targetLang][key];
             }
         }
     });
 
-    // 3. ترجمة العناصر المعتمدة على Element ID
-    const data = translations[lang];
+    const data = translations[targetLang];
     if (data) {
         const setElementText = (id, textKey) => {
             const el = document.getElementById(id);
@@ -674,28 +669,26 @@ function updateLanguage(lang) {
         setElementText('stat-campaign', 's3');
     }
 
-    // 4. تحديث النافذة المنبثقة للمشاريع إذا كانت مفتوحة
     const modal = document.getElementById('projectModal');
     if (modal && !modal.classList.contains('hidden') && activeProjectId) {
         openProjectModal(activeProjectId);
     }
 
-    // 5. تحديث تسمية الثيم الحالي بناءً على المفتاح المحفوظ
-    const savedThemeKey = localStorage.getItem('app_theme_label_key') || 'theme_light_label';
+    const savedThemeKey = localStorage.getItem('app_theme_label_key') || 'theme_light';
     document.querySelectorAll('.current-theme-label, #current-theme-label').forEach(label => {
-        if (translations[lang][savedThemeKey]) {
-            label.textContent = translations[lang][savedThemeKey];
+        if (translations[targetLang][savedThemeKey]) {
+            label.textContent = translations[targetLang][savedThemeKey];
         }
     });
 }
 
 function toggleLanguage() {
-    const newLang = currentLang === 'ar' ? 'en' : 'ar';
+    const newLang = currentLang === 'en' ? 'ar' : 'en';
     updateLanguage(newLang);
 }
 
 // ==========================================
-// 5. دالة فلترة المشاريع (Project Filter)
+// 5. Project Filter
 // ==========================================
 function filterProjects(category, btnElement) {
     const cards = document.querySelectorAll('.project-card');
@@ -725,80 +718,50 @@ function filterProjects(category, btnElement) {
 }
 
 // ==========================================
-// 6. نافذة تفاصيل المشاريع المنبثقة (Project Modal)
+// 6. Project Modal
 // ==========================================
 const projectsData = {
     p1: {
         badgeKey: "badge_social_mgmt",
         titleKey: "p1_title",
         descKey: "p1_modal_desc",
-        image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80",
-        featuresKey: [
-            "إعداد خطة محتوى شهري استراتيجية وتستهدف جمهورك بدقة.",
-            "تصميم منشورات وفيديوهات قصيرة (Reels/Shorts) باحترافية عالية.",
-            "متابعة والرد على التعليقات والرسائل لزيادة معدل التفاعل.",
-            "تقارير شهرية تحليليّة لقياس الأداء ونمو الحسابات."
-        ]
+        image: "assets/img/profile/Marctplase.png",
+        featuresKey: ["p1_item1", "p1_item2", "p1_item3"]
     },
     p2: {
         badgeKey: "badge_web_dev",
         titleKey: "p2_title",
         descKey: "p2_modal_desc",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-        featuresKey: [
-            "تصميم واجهات حديثة ومتوافقة مع جميع الشاشات والهواتف.",
-            "تحسين سرعة التحميل وأداء الموقع طبقاً لمعايير Google.",
-            "ربط الموقع بصفحات التواصل الاجتماعي وأدوات التحليل.",
-            "لوحة تحكم سهلة لإدارة وتحديث محتوى الموقع بنفسك."
-        ]
+        image: "assets/img/Pic.png",
+        featuresKey: ["p6_ft2", "p6_ft3", "p7_desc"]
     },
     p3: {
         badgeKey: "badge_paid_ads",
         titleKey: "p3_title",
         descKey: "p3_modal_desc",
-        image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
-        featuresKey: [
-            "استهداف دقيق للشريحة المهتمة بالشراء بالفعل.",
-            "إدارة ميزانية الإعلانات لضمان تحقيق أعلى عائد على الاستثمار (ROAS).",
-            "إجراء اختبارات A/B لأفضل التصاميم والنصوص الإعلانية.",
-            "تحليل وتقارير فورية عن نفقات الحملة والمبيعات المحققة."
-        ]
+        image: "assets/img/profile/bloods.png",
+        featuresKey: ["p6_ft2", "p6_ft3", "p6_ft1"]
     },
     p5: {
         badgeKey: "badge_ecom",
         titleKey: "p5_title",
         descKey: "p5_modal_desc",
-        image: "assets/img/works/pro5.png",
-        featuresKey: [
-            "تكامل تام مع بوابات الدفع الإلكتروني وشركات الشحن.",
-            "تجربة تسوق سلسة من إضافة السلة وحتى إتمام الشراء.",
-            "إدارة المخزون والطلبات والخصومات بمرونة كاملة.",
-            "حماية وأمان عالي لمعاملات المشتريين والبيانات."
-        ]
+        image: "assets/img/profile/store.png",
+        featuresKey: ["p6_ft1", "p6_ft2", "p6_ft3"]
     },
     p6: {
-        badgeKey: "badge_social_mgmt",
+        badgeKey: "badge_web_dev",
         titleKey: "p6_title",
         descKey: "p6_modal_desc",
-        image: "assets/img/works/pro3.png",
-        featuresKey: [
-            "صياغة وإعداد جدول محتوى شهري متكامل ومصمم خصيصاً لهويتك.",
-            "تصميم جرافيك وفيديوهات قصيرة (Reels) تزيد من الانتشار والوصول.",
-            "إدارة وتحليل التفاعل وإعادة استهداف الزوار لتحويلهم لعملاء دائمين.",
-            "تقديم تقارير تحليليّة دورية تقيس معدل النمو وتفاعل الجمهور."
-        ]
+        image: "assets/img/Pic.png",
+        featuresKey: ["p6_ft1", "p6_ft2", "p6_ft3", "p6_ft4"]
     },
     p7: {
         badgeKey: "badge_seo",
         titleKey: "p7_title",
         descKey: "p7_modal_desc",
-        image: "https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=800&q=80",
-        featuresKey: [
-            "دراسة الكلمات المفتاحية والأكثر بحثاً في مجالك.",
-            "تحسين البنية التقنية للموقع وسرعة الأرشفة.",
-            "كتابة محتوى متوافق مع خوارزميات محركات البحث.",
-            "بناء روابط خلفية (Backlinks) قوية لرفع سلطة Domain."
-        ]
+        image: "assets/img/Pic.png",
+        featuresKey: ["p7_desc", "p6_ft3", "p6_ft4"]
     }
 };
 
@@ -807,7 +770,7 @@ function openProjectModal(projectId) {
     const project = projectsData[projectId];
     if (!project) return;
 
-    const langTrans = translations[currentLang] || translations['ar'];
+    const langTrans = translations[currentLang] || translations['en'];
 
     const imgEl = document.getElementById('modalImage');
     const badgeEl = document.getElementById('modalBadge');
@@ -822,10 +785,11 @@ function openProjectModal(projectId) {
     const featuresList = document.getElementById('modalFeatures');
     if (featuresList) {
         featuresList.innerHTML = '';
-        project.featuresKey.forEach(ft => {
+        project.featuresKey.forEach(ftKey => {
+            const text = langTrans[ftKey] || ftKey;
             const li = document.createElement('li');
             li.className = "flex items-center gap-2";
-            li.innerHTML = `<span class="text-amber-500 font-bold">✓</span> <span>${ft}</span>`;
+            li.innerHTML = `<span class="text-amber-500 font-bold">✓</span> <span>${text}</span>`;
             featuresList.appendChild(li);
         });
     }
@@ -847,17 +811,17 @@ function closeProjectModal() {
 }
 
 // ==========================================
-// 7. وظائف الباقات والتواصل (Packages & Contact)
+// 7. Packages & Contact Actions
 // ==========================================
-function selectPackage(packageName) {
+function selectPackage(topicName) {
     const isAr = currentLang === 'ar';
-    const message = isAr 
-        ? `مرحباً، أود الاستفسار عن باقة (${packageName}) والبدء في تفاصيل العمل.`
-        : `Hello, I would like to inquire about the (${packageName}) package and discuss details.`;
-    
-    const phoneNumber = "967770000000"; 
+    const message = isAr
+        ? `مرحباً أحمد، أود التواصل بخصوص (${topicName}) عبر موقعك ${SITE_URL} وحساب لينكدإن ${LINKEDIN_URL}.`
+        : `Hello Ahmed, I would like to connect regarding (${topicName}) via ${SITE_URL} and ${LINKEDIN_URL}.`;
+
+    const phoneNumber = "967737762223";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 }
 
 function switchBillingCycle(billingCycle) {
@@ -877,27 +841,23 @@ function switchBillingCycle(billingCycle) {
 }
 
 // ==========================================
-// 8. تهيئة الأحداث العامة عند تحميل الصفحة
+// 8. Global Initialization
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. تطبيق اللغة والترجمات
     updateLanguage(currentLang);
 
-    // 2. تطبيق الثيم المحفوظ
     const savedTheme = localStorage.getItem('app_theme') || 'theme-light';
-    const savedThemeKey = localStorage.getItem('app_theme_label_key') || 'theme_light_label';
+    const savedThemeKey = localStorage.getItem('app_theme_label_key') || 'theme_light';
     changeTheme(savedTheme, savedThemeKey);
 
-    // 3. تهيئة الفلترة افتراضياً
     const defaultFilterBtn = document.querySelector('.filter-btn.active-filter');
     if (defaultFilterBtn && typeof filterProjects === 'function') {
         filterProjects('all', defaultFilterBtn);
     }
 
-    // 4. معالجة استمارة التواصل (Contact Form)
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
             const name = document.getElementById('form-name')?.value.trim();
@@ -907,33 +867,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!name || !email || !message) {
                 if (responseBox) {
-                    responseBox.innerText = currentLang === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة.' : 'Please fill in all required fields.';
+                    responseBox.innerText = currentLang === 'ar'
+                        ? 'يرجى ملء جميع الحقول المطلوبة.'
+                        : 'Please fill in all required fields.';
                     responseBox.className = "mt-4 text-red-500 text-sm font-semibold";
                 }
                 return;
             }
 
             if (responseBox) {
-                responseBox.innerText = currentLang === 'ar' ? 'جاري إرسال رسالتك...' : 'Sending your message...';
+                responseBox.innerText = currentLang === 'ar'
+                    ? 'جاري إرسال رسالتك...'
+                    : 'Sending your message...';
                 responseBox.className = "mt-4 text-amber-500 text-sm font-semibold";
             }
 
             setTimeout(() => {
                 if (responseBox) {
-                    responseBox.innerText = currentLang === 'ar' ? 'تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.' : 'Message sent successfully! We will contact you soon.';
+                    responseBox.innerText = currentLang === 'ar'
+                        ? 'تم استلام رسالتك بنجاح! يمكنك أيضاً التواصل مباشرة عبر ahmedalsarori881@gmail.com أو لينكدإن.'
+                        : 'Message received! You can also reach out directly via ahmedalsarori881@gmail.com or LinkedIn.';
                     responseBox.className = "mt-4 text-green-500 text-sm font-semibold";
                 }
                 contactForm.reset();
-            }, مفاجأة => 1200);
+            }, 1200);
         });
     }
 });
 
-// إغلاق قوائم الثيمات والنوافذ عند النقر في أي مكان خارجي
 document.addEventListener('click', (e) => {
     const isThemeBtn = e.target.closest('[onclick*="toggleThemeMenu"]');
     const isThemeMenu = e.target.closest('[id^="theme-menu"]');
-    
+
     if (!isThemeBtn && !isThemeMenu) {
         closeAllThemeMenus();
     }
