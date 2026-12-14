@@ -12,7 +12,7 @@ const headerHTML = `
     class="h-10 w-10 rounded-full object-cover ring-2 ring-green-400/30 hidden dark:block">
                <span class="text-xl font-bold tracking-wide text-gray-900 dark:text-white"
                     data-lang-en="Ahmed Al-Sorori"
-                    data-lang-ar="م. أحمد السروري">Ahmed Al-Sorori</span>
+                    data-lang-ar="م. أحمد السروري">En.Ahmed Al-Sorori</span>
             </a>
 
             <!-- Desktop Nav -->
